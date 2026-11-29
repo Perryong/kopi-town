@@ -1,0 +1,23 @@
+# Fly.io config. Rename "app" if the name is taken: fly apps create <name>
+app = "kopi-town"
+primary_region = "sin"   # Singapore
+
+[build]
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "stop"    # sleeps when nobody is playing, so it costs almost nothing
+  auto_start_machines = true     # wakes on the next visit (a few seconds)
+  min_machines_running = 0
+
+  [[http_service.checks]]
+    grace_period = "10s"
+    interval = "30s"
+    method = "GET"
+    path = "/health"
+    timeout = "5s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"

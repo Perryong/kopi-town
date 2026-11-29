@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#E8553A" />
+  <title>Kopi Town · a Singapore hangout city</title>
+  <link rel="icon" href="data:," />
+  <meta name="description" content="Kopi Town: hang out with friends in a Singapore HDB estate. Drive the Zippi, make kopi, lepak at the void deck. Free, in your browser." />
+  <meta property="og:title" content="Kopi Town · come lepak with me" />
+  <meta property="og:description" content="A Singapore hangout city in your browser. Drive, make kopi, chill at the void deck with friends." />
+  <meta property="og:image" content="og.png" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <div id="loading">
+    <div class="logo">KOPI<span>TOWN</span></div>
+    <div class="tag">Your estate. Your kopi. Your kaki.</div>
+    <div class="bar"><i id="loadbar"></i></div>
+    <div class="tip" id="tip">Tip: Kopi-O means coffee with sugar, no milk.</div>
+  </div>
+
+  <div id="hud" hidden>
+    <div id="topleft">
+      <div id="clock">--:--</div>
+      <div id="money">$10.00</div>
+      <div id="stamina"><i></i></div>
+    </div>
+    <div id="quest"><b>Quest</b><span id="questText"></span></div>
+    <canvas id="minimap" width="170" height="170"></canvas>
+    <div id="prompt" hidden></div>
+    <div id="toast" hidden></div>
+    <div id="social">
+      <span id="online">Connecting…</span>
+      <button id="bChat" title="Quick chat (T)">💬</button>
+      <button data-emote="wave" title="Wave (1)">👋</button>
+      <button data-emote="dance" title="Dance (2)">💃</button>
+      <button data-emote="lepak" title="Lepak squat (3)">🧍</button>
+      <button id="bInvite" title="Invite friends">Invite</button>
+      <button id="bName" title="Change name"></button>
+    </div>
+    <div id="chatpanel" hidden></div>
+    <form id="namepanel" hidden><input id="nameInput" maxlength="16" placeholder="Your name" /><button>Save</button></form>
+    <div id="help">WASD move · Shift run · Space jump · F car · E interact · T chat · 1-3 emotes · drag to look · [ ] change time</div>
+  </div>
+
+  <div id="stick"><div id="knob"></div></div>
+  <div id="touchbtns">
+    <button data-key="Space">Jump</button>
+    <button data-key="KeyE">E</button>
+    <button data-key="KeyF">Car</button>
+  </div>
+
+  <div id="kopi" hidden>
+    <div class="card">
+      <div class="khead"><b>Kopi Stall</b><span id="kround"></span><span id="ktime"></span></div>
+      <div class="customer">Uncle says: <q id="korder"></q></div>
+      <div id="kchoices"></div>
+      <div class="kfoot">
+        <button id="kserve">Serve</button>
+        <button id="kquit" class="ghost">Close</button>
+      </div>
+      <div id="kresult"></div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
